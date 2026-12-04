@@ -7,3 +7,7 @@ __pycache__/
 venv/
 .vscode/
 .idea/
+
+# Personal demo notes (kept local, not published)
+docs/demo-runbook.md
+docs/demo-walkthrough.md
