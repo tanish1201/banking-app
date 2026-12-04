@@ -45,7 +45,8 @@ docker compose ps          # every service should show (healthy)
 ```
 | URL | What |
 |---|---|
-| `http://localhost:${GATEWAY_PORT}` | API gateway (the only app port exposed) |
+| `http://localhost:${GATEWAY_PORT}/` | **Web UI**: sign in or register, accounts, deposit, transfer (with idempotent replay), statement, notifications, AI chat; admin sees document upload, ingestion and the audit log |
+| `http://localhost:${GATEWAY_PORT}/<api path>` | API gateway (the only app port exposed); same API the UI and Postman use |
 | http://localhost:6333/dashboard | Qdrant vector DB dashboard (collections, chunk counts) |
 | http://localhost:15672 | RabbitMQ management (user/password from `.env`) |
 

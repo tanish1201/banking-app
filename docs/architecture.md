@@ -3,7 +3,7 @@
 ## 1. Service diagram
 ```mermaid
 flowchart TB
-  C[Client: Postman / scripts] -->|HTTPS + JWT| GW[api-gateway<br/>routing, JWT check, rate limit]
+  C[Client: web UI / Postman / scripts] -->|HTTPS + JWT| GW[api-gateway<br/>routing, JWT check, rate limit]
   GW -->|validate token| AUTH[auth-service]
   GW --> CUS[customer-service]
   GW --> ACC[account-service]
