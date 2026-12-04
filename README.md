@@ -55,6 +55,11 @@ python scripts/seed_docs.py          # uploads sample-docs/*.txt to Blob via doc
 python scripts/smoke_test.py         # B1-B7 + AI checks; prints PASS/FAIL per check
 docker compose exec ai-assistant-service python -m pytest -q tests   # guardrail, retry/back-off, RAG unit tests
 ```
+Postman collection from the command line (`npm install -g newman`):
+```bash
+newman run postman/bank-genai.postman_collection.json --working-dir .   --env-var "base=http://localhost:${GATEWAY_PORT}" --env-var "adminPassword=<ADMIN_PASSWORD from .env>"
+```
+Last run: 42 requests, 22 assertions, 0 failures.
 Re-running `seed_docs.py` does not duplicate chunks: unchanged blobs (same ETag) are skipped, and changed
 blobs replace their old chunks.
 

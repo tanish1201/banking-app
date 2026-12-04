@@ -98,7 +98,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('tokenA', pm.response.json().access_token);"
+                  "pm.collectionVariables.set('tokenA', pm.response.json().access_token);",
+                  "pm.collectionVariables.set('userA', pm.response.json().user_id);"
                 ]
               }
             }
@@ -711,7 +712,7 @@
           }
         },
         {
-          "name": "Upload document (choose file)",
+          "name": "Upload demo document",
           "request": {
             "method": "POST",
             "header": [],
@@ -732,11 +733,22 @@
                 {
                   "key": "file",
                   "type": "file",
-                  "src": ""
+                  "src": "sample-docs/demo/home-loan-prepayment-policy.txt"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "List documents",
@@ -1232,8 +1244,7 @@
       "script": {
         "type": "text/javascript",
         "exec": [
-          "if (!pm.collectionVariables.get('emailA')) { const s = Date.now(); pm.collectionVariables.set('emailA', `asha${s}@example.com`); pm.collectionVariables.set('emailB', `vikram${s}@example.com`); }",
-          "const t = pm.collectionVariables.get('tokenA'); if (t) { try { pm.collectionVariables.set('userA', JSON.parse(atob(t.split('.')[1])).sub); } catch (e) {} }"
+          "if (!pm.collectionVariables.get('emailA')) { const s = Date.now(); pm.collectionVariables.set('emailA', `asha${s}@example.com`); pm.collectionVariables.set('emailB', `vikram${s}@example.com`); }"
         ]
       }
     }
