@@ -66,7 +66,7 @@ Re-running `seed_docs.py` does not duplicate chunks: unchanged blobs (same ETag)
 blobs replace their old chunks.
 
 ## 6. Demo script (assessment section 8)
-Full runbook (preparation, screen layout, minute-by-minute script with the web UI, fallbacks, viva answers): [`docs/demo-runbook.md`](docs/demo-runbook.md).
+Preparation, fallbacks and viva answers: [`docs/demo-runbook.md`](docs/demo-runbook.md). Presenter script (clicks, expected screens, spoken lines): [`docs/demo-walkthrough.md`](docs/demo-walkthrough.md).
 
 | Step | How |
 |---|---|
