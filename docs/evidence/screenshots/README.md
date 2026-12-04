@@ -1,4 +1,4 @@
-Put screenshots here (see docs/evidence/README.md):
+Put screenshots here; they are referenced from docs/evidence/rag-evidence.md:
 - blob-container.png
 - qdrant-dashboard.png
 - rabbitmq-queues.png

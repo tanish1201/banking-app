@@ -108,7 +108,82 @@ different payload returns 409. A failed transfer rolls back its key, so it can b
    caller's identity** (which re-checks ownership).
 4. Only the minimised data (last 4 digits, amounts, dates) goes back to the model.
 
-## 6. Moving beyond Docker Compose (viva prep)
+**AI request sequence (policy Q&A)**
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant G as api-gateway
+  participant A as auth-service
+  participant AI as ai-assistant
+  participant Q as Qdrant
+  participant O as Azure OpenAI
+  participant DB as ai_db (audit)
+  C->>G: POST /ai/chat (Bearer JWT)
+  G->>A: GET /auth/validate
+  A-->>G: user_id, role
+  G->>AI: forward + X-User-Id, X-Role, X-Correlation-Id
+  AI->>AI: rate limit, size check, mask PII, injection/scope checks
+  AI->>O: embed(masked question)
+  AI->>Q: top-k search, score >= threshold
+  alt no chunk passes
+    AI->>DB: audit NOT_FOUND (0 chat tokens)
+  else chunks found
+    AI->>O: chat (prompt v2, JSON mode)
+    AI->>AI: validate JSON, check citations, abstain/escalate
+    AI->>DB: audit ANSWERED + tokens + sources
+  end
+  AI-->>C: answer, sources, confidence, usage, disclaimer
+```
+
+## 6. API summary
+| Service | Endpoints (via gateway) | Auth |
+|---|---|---|
+| auth | `POST /auth/register`, `POST /auth/login` | Public |
+| customer | `POST /customers`, `GET /customers/me`, `PATCH /customers/{user_id}/kyc` | Customer; KYC update ADMIN |
+| account | `POST /accounts`, `GET /accounts`, `GET /accounts/{id}` | Owner or ADMIN |
+| transaction | `POST /transactions/deposit`, `/withdraw`, `/transfer`; `GET /accounts/{id}/statement?from=&to=` | Owner or ADMIN |
+| notification | `GET /notifications` | Own; ADMIN sees all |
+| document | `POST /documents`, `GET /documents`, `GET /documents/{name}`, `DELETE /documents/{name}` | ADMIN |
+| ai-assistant | `POST /ai/chat`, `POST /ai/explain-transactions` | Customer |
+| ai-assistant | `POST /ai/ingest`, `GET /ai/audit`, `GET /ai/usage`, `GET /ai/collections/{name}` | ADMIN |
+| all | `GET /health` | Public |
+
+Internal-only (never routed by the gateway): `GET /internal/accounts/{id}`, `GET /internal/balances`.
+Full collection: `postman/bank-genai.postman_collection.json`.
+
+## 7. Security model
+| Layer | Control |
+|---|---|
+| Edge | Only the gateway is published on the host. Infrastructure ports (Qdrant 6333, RabbitMQ 15672) are exposed for the demo only |
+| Authentication | Passwords hashed with PBKDF2-SHA256 (200k iterations, random salt); HS256 JWT with 60-minute expiry and issuer check |
+| Identity propagation | Gateway validates the token and sets `X-User-Id` / `X-Role`, dropping any client-supplied values. Services trust these headers only because they are unreachable from outside the Docker network |
+| Authorisation | Ownership checks in account, transaction and AI tool code; ADMIN-only routes use an `admin_user` dependency |
+| Data stores | One login per database, `PUBLIC` connect revoked; containers run as a non-root user |
+| Secrets | Only in `.env` (git-ignored); Compose passes each service only the secrets it needs (e.g. only document-service sees the storage connection string) |
+| Abuse | Gateway rate limit (120/min per user or IP); AI limit (10/min per user) |
+
+## 8. Failure scenarios
+| Failure | Behaviour |
+|---|---|
+| notification-service down | Transfers still succeed; events wait in the durable queue and are recorded when it returns |
+| RabbitMQ down | Transfers still succeed; events wait in the outbox table and are published (with confirms) when the broker returns |
+| Same transfer submitted twice (retry, double click) | Second call returns the first result with `idempotent_replay: true`; no second debit |
+| Two concurrent opposite transfers | Rows are locked in sorted account-id order, so there is no deadlock; balances never go negative (also a DB `CHECK`) |
+| account-service slow or down | Callers time out after 5 s and return a structured `504` or `503`, never hang |
+| Azure OpenAI 429 or timeout | Retry with back-off; then `503 AI_UNAVAILABLE`; core banking unaffected |
+| Azure Blob unreachable | document-service stays healthy and returns `503 BLOB_STORAGE_UNAVAILABLE` per request |
+| Retrieval finds nothing relevant | `NOT_FOUND` without a model call |
+
+## 9. Technology choices
+| Need | Choice | Reason |
+|---|---|---|
+| Services | Python 3.12, FastAPI, Uvicorn | One stack for banking and AI code; native Azure OpenAI, tiktoken and Qdrant clients |
+| Relational data | PostgreSQL 16 | Row locks (`FOR UPDATE`, `SKIP LOCKED`) for transfers and the outbox |
+| Broker | RabbitMQ 3 (topic exchange, durable queue, publisher confirms) | Reliable delivery with a management UI for the demo |
+| Vector DB | Qdrant | Local container, payload filters, dashboard |
+| Orchestration | Docker Compose with health checks and `depends_on: service_healthy` | One command, ordered start-up |
+
+## 10. Moving beyond Docker Compose (viva prep)
 - **Secrets**: move them to Azure Key Vault with managed identity. Use Entra ID auth for Azure OpenAI and Blob instead of keys.
 - **Scaling**:
   - run on AKS or Container Apps;

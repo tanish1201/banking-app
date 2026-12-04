@@ -9,8 +9,11 @@ with Docker Compose.
 | [docs/architecture.md](docs/architecture.md) | Services, data ownership, event flow, AI flow, design decisions |
 | [docs/01-use-cases.md](docs/01-use-cases.md) | GenAI use cases, what the AI must not do |
 | [docs/02-llm-fundamentals.md](docs/02-llm-fundamentals.md) | Tokens, context window, parameters, cost estimate |
+| [docs/03-prompt-engineering.md](docs/03-prompt-engineering.md) | Azure OpenAI APIs, versioned prompts, JSON validation, tool calling, error handling |
+| [docs/04-rag.md](docs/04-rag.md) | Ingestion and query pipelines, Blob, Qdrant, threshold design |
 | [docs/05-experiments.md](docs/05-experiments.md) | E1-E5 method, results, final configuration |
 | [docs/06-governance.md](docs/06-governance.md) | Responsible AI: risks, controls, gaps |
+| [docs/evidence/](docs/evidence/) | RAG evidence, guardrail test results, audit log sample (`python scripts/collect_evidence.py`) |
 | [postman/bank-genai.postman_collection.json](postman/bank-genai.postman_collection.json) | All core and AI endpoints |
 
 ## 1. Prerequisites
