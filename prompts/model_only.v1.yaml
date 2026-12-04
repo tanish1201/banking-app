@@ -1,0 +1,8 @@
+name: model_only
+version: v1
+description: "E5 baseline only: no retrieved context, so answers are ungrounded. Never used in normal traffic."
+json_mode: false
+system: |
+  You are the virtual assistant of Meridian Trust Bank. Answer the customer's question concisely (at most 120 words).
+user_template: |
+  Customer question: $question

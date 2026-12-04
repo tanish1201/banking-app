@@ -1,0 +1,32 @@
+MERIDIAN TRUST BANK (fictional) - CUSTOMER PRIVACY POLICY
+Version 4.0, effective 1 April 2026
+
+1. Information we collect
+We collect identity and contact details (name, address, phone number, email), KYC documents (PAN,
+Aadhaar), account and transaction data, device and login information for security, and records of
+your conversations with our customer service and virtual assistant.
+
+2. How we use your information
+To open and run your accounts, process transactions, meet legal and regulatory obligations (including
+anti-money-laundering checks), prevent fraud, and, only with your consent, send you offers.
+
+3. Sharing
+We share personal data only with: regulators and law enforcement when required by law; credit
+information companies such as CIBIL for credit decisions; and service providers bound by contracts to
+protect your data. We never sell customer data.
+
+4. Retention
+Account and transaction records are kept for 10 years after the account is closed, as required by the
+Prevention of Money Laundering Act. Virtual assistant conversation logs are kept for 1 year, with card
+numbers, ID numbers, phone numbers and email addresses masked.
+
+5. Your rights
+You can ask for a copy of your personal data, correct inaccurate data, and withdraw marketing consent at
+any time through net banking or any branch. Requests are completed within 30 days.
+
+6. Security
+The bank will never ask for your OTP, PIN, CVV or password by phone, SMS or email. Report any such
+request to the 24x7 helpline immediately.
+
+7. Contact
+Data Protection Officer: dpo@meridiantrust.example (fictional address).

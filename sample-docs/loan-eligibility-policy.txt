@@ -1,0 +1,33 @@
+MERIDIAN TRUST BANK (fictional) - PERSONAL LOAN ELIGIBILITY POLICY
+Version 2.0, effective 1 April 2026
+
+1. Who can apply
+- Age: 21 to 60 years at the time of application; the loan must end before the applicant turns 65.
+- Salaried applicants: minimum net monthly income of INR 25,000, with at least 1 year of total work
+  experience and 6 months with the current employer.
+- Self-employed applicants: minimum annual income of INR 4,00,000 as shown in the last 2 years of
+  income tax returns, with at least 2 years in the current business.
+- Credit score: a CIBIL score of 700 or above. Applications with scores between 650 and 699 may be
+  considered with a co-applicant.
+
+2. Loan amount and tenure
+- Minimum loan: INR 50,000. Maximum loan: 20 times net monthly income, up to INR 25,00,000.
+- Tenure: 12 to 60 months.
+- Total EMIs (equated monthly instalments) on all loans, including the new loan, must not exceed 50%
+  of net monthly income.
+
+3. Documents required
+- Identity proof: PAN card (mandatory).
+- Address proof: Aadhaar, passport, voter ID or driving licence.
+- Income proof for salaried applicants: last 3 months' salary slips and Form 16 for the last year.
+- Income proof for self-employed applicants: last 2 years' income tax returns with computation of income.
+- Bank statements: last 6 months for the account where salary or business income is credited.
+- One recent passport-size photograph.
+
+4. Charges
+- Processing fee: 1.5% of the loan amount, minimum INR 2,500.
+- Part-prepayment and foreclosure: allowed after 6 EMIs; charge of 3% of the principal prepaid.
+
+5. Decision
+Loan decisions are made by the bank's credit team, never by the virtual assistant. The applicant is
+informed of the decision within 3 working days of submitting complete documents.

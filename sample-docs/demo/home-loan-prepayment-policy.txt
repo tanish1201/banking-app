@@ -1,0 +1,21 @@
+MERIDIAN TRUST BANK (fictional) - HOME LOAN PREPAYMENT POLICY
+Version 1.0, effective 1 December 2026
+(Upload this document live during the demo: it answers questions no other document covers.)
+
+1. Floating-rate home loans
+Individual borrowers can prepay a floating-rate home loan, in part or in full, at any time with no
+prepayment charge, whatever the source of funds.
+
+2. Fixed-rate home loans
+- Prepayment from the borrower's own funds: charge of 2% of the amount prepaid.
+- Prepayment by refinancing (moving the loan to another lender): charge of 4% of the outstanding principal.
+
+3. Part-prepayment rules
+- Minimum part-prepayment: an amount equal to one EMI.
+- Maximum of 4 part-prepayments per financial year.
+- After a part-prepayment, the borrower chooses either a lower EMI or a shorter tenure. If no choice is
+  made, the tenure is reduced and the EMI stays the same.
+
+4. Foreclosure documents
+The bank returns the original property documents within 15 working days of full repayment. If it is
+late, the bank pays the borrower INR 5,000 for each day of delay.

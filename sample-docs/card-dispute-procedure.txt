@@ -1,0 +1,32 @@
+MERIDIAN TRUST BANK (fictional) - CARD TRANSACTION DISPUTE PROCEDURE
+Version 1.4, effective 1 April 2026
+
+1. When to raise a dispute
+Raise a dispute if you see a card transaction you did not make or authorise, were charged twice, were
+charged the wrong amount, or paid for goods or services you did not receive.
+
+2. Time limit
+You must raise a dispute within 30 days of the transaction date. Disputes raised after 30 days are
+accepted only for fraud cases, up to 90 days from the transaction date.
+
+3. If your card is lost, stolen or used without permission
+Block the card immediately through the mobile app (Cards > Block card) or by calling the 24x7 helpline
+1800-000-0000 (fictional number). Blocking is free. Under the customer protection policy, you have
+zero liability for unauthorised transactions reported within 3 working days of being notified of them.
+
+4. How to raise a dispute
+Step 1: In the mobile app, open the transaction and choose "Dispute this transaction", or call the helpline.
+Step 2: Select the reason and upload supporting documents, such as a cancelled order confirmation or
+a merchant refund promise.
+Step 3: You receive a dispute reference number by SMS and email.
+
+5. Provisional credit and resolution
+- For unauthorised transactions, a provisional (temporary) credit of the disputed amount is given
+  within 10 working days.
+- Disputes are resolved within 45 days. Disputes that need the card network's chargeback process
+  (a reversal requested from the merchant's bank) can take up to 90 days.
+- If the dispute is found to be invalid, the provisional credit is reversed with 5 days' notice.
+
+6. Escalation
+If you are not satisfied with the outcome, write to the Grievance Redressal Officer at
+grievance@meridiantrust.example. If not resolved in 30 days, you may approach the RBI Banking Ombudsman.

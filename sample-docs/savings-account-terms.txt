@@ -1,0 +1,37 @@
+MERIDIAN TRUST BANK (fictional) - SAVINGS ACCOUNT TERMS AND CONDITIONS
+Version 3.2, effective 1 April 2026
+
+1. Eligibility
+Any resident individual aged 18 or above with completed KYC (Know Your Customer) verification may open a
+Regular Savings Account. Minors aged 10 to 17 may open a Junior Savings Account operated with a guardian.
+
+2. Minimum balance
+Customers must maintain a Monthly Average Balance (MAB), which is the sum of each day's closing balance
+divided by the number of days in the month.
+- Metro and urban branches: minimum MAB of INR 5,000.
+- Semi-urban branches: minimum MAB of INR 2,500.
+- Rural branches: minimum MAB of INR 1,000.
+- Junior Savings Accounts and Basic Savings Bank Deposit Accounts (BSBDA): no minimum balance.
+
+3. Charges for not maintaining the minimum balance
+If the MAB falls below the required minimum, a charge of 6% of the shortfall is applied, capped at
+INR 300 per month for metro and urban branches and INR 150 per month for semi-urban and rural branches.
+Charges never make the account balance negative.
+
+4. Interest
+Interest is calculated on the daily closing balance and credited quarterly (in June, September, December
+and March).
+- Balance up to INR 10,00,000: 3.00% per year.
+- Portion of balance above INR 10,00,000: 3.50% per year.
+Interest rates may be revised with 30 days' notice on the bank's website and in branches.
+
+5. Account closure
+Closing an account within 14 days of opening is free. Closure between 15 days and 12 months attracts a
+charge of INR 500. There is no closure charge after 12 months.
+
+6. Dormant accounts
+An account with no customer-initiated transaction for 24 months is classified as inoperative. To
+reactivate it, the customer must submit fresh KYC documents at any branch or through video KYC.
+
+7. Nomination
+Customers can add, change or cancel a nominee at any time through net banking or at a branch, free of charge.
