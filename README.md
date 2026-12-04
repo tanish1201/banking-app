@@ -46,6 +46,7 @@ docker compose ps          # every service should show (healthy)
 | URL | What |
 |---|---|
 | `http://localhost:${GATEWAY_PORT}/` | **Web UI**: sign in or register, accounts, deposit, transfer (with idempotent replay), statement, notifications, AI chat; admin sees document upload, ingestion and the audit log |
+| `http://localhost:${GATEWAY_PORT}/ai-console` | **AI console**: RAG inspector (pipeline steps, retrieved chunks with scores, citations, tokens, cost), tool-calling trace, one-click guardrail test suite; admin also gets a model playground (re-runs E1-E5 side by side), knowledge base (Blob documents, index status, collections, ingestion) and monitoring (usage, cost, outcomes, searchable audit log) |
 | `http://localhost:${GATEWAY_PORT}/<api path>` | API gateway (the only app port exposed); same API the UI and Postman use |
 | http://localhost:6333/dashboard | Qdrant vector DB dashboard (collections, chunk counts) |
 | http://localhost:15672 | RabbitMQ management (user/password from `.env`) |

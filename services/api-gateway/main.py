@@ -52,6 +52,12 @@ def index():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
+@app.get("/ai-console", include_in_schema=False)
+def ai_console():
+    """AI console: RAG inspector, tool calling, guardrail tests, playground, knowledge base, monitoring."""
+    return FileResponse(Path(__file__).parent / "static" / "ai.html")
+
+
 @app.api_route("/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
 async def proxy(path: str, request: Request):
     path = "/" + path

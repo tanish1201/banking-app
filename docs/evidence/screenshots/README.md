@@ -8,5 +8,11 @@
 | `compose-ps.png` | All 11 containers healthy; only the gateway (8090) and the demo UIs are published | `docker compose ps` output |
 | `ai-chat-citation.png` | Live `/ai/chat` answer: citation, confidence, token usage, prompt version, retrieval scores, disclaimer | Real API response |
 | `web-ui.png` | Web UI at the gateway root, after a scripted run: profile, two accounts, deposit, transfer then replay (no second debit), statement, notifications, cited AI answer | Headless Chrome driving the UI |
+| `ai-console-rag.png` | AI console: answer inspector with the 7 pipeline steps, settings, tokens, cost and the retrieved chunks (scores, cited marks, text) | Headless Chrome driving the UI |
+| `ai-console-tools.png` | Explain-transactions: tool call `get_recent_transactions` with its arguments and result | Headless Chrome |
+| `ai-console-guardrails.png` | Guardrail suite 9/9: injection, PII, action, data access, out-of-scope, escalation; blocked requests use 0 model tokens | Headless Chrome |
+| `ai-console-playground.png` | E5 live: same question with RAG (INR 5,000, cited) vs without RAG (invents "$500") | Headless Chrome, admin |
+| `ai-console-kb.png` | Blob documents with index status, Qdrant collections (production + E3), ingestion form | Headless Chrome, admin |
+| `ai-console-monitoring.png` | Usage and cost tiles, outcome breakdown, audit log with row details | Headless Chrome, admin |
 | `newman.png` | Postman collection: 42 requests, 22 assertions, 0 failures | newman CLI output |
 | `blob-container.png` | **TODO (needs Azure portal sign-in):** storage account `bankpolicies` → Containers → `bank-policies` with the 5 documents | Manual |

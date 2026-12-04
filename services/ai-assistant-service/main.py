@@ -125,7 +125,10 @@ def respond(audit: Audit, outcome: str, answer: str, **extra) -> dict:
             "confidence": extra.pop("confidence", None), "escalated": audit.row["escalated"],
             "disclaimer": g.DISCLAIMER, "usage": {**audit.row["usage"], "embedding_tokens": audit.row["embedding_tokens"]},
             "prompt_template": audit.row["prompt_template"], "guardrails": {"pii_masked": audit.row["pii_types"]},
-            "retrieved": audit.row["retrieved_sources"], "correlation_id": correlation_id.get(), **extra}
+            "retrieved": audit.row["retrieved_sources"], "correlation_id": correlation_id.get(),
+            # for the AI console: what the model actually saw (masked question, chunks) and the settings used
+            "question_masked": audit.row["question_masked"], "settings": audit.row["settings"],
+            "context": audit.row.get("context", []), **extra}
 
 
 def guard_input(audit: Audit, user: User, text: str, require_banking_topic=True):
@@ -194,6 +197,8 @@ def ai_chat(body: ChatIn, user: User = Depends(current_user)):
             audit.row["embedding_tokens"] = emb_tokens
             audit.row["retrieved_sources"] = [{"document": c["document"], "page": c["page"], "score": c["score"]}
                                               for c in chunks]
+            audit.row["context"] = [{k: c.get(k) for k in ("document", "page", "chunk_index", "score", "text")}
+                                    for c in chunks]  # response only; the audit log keeps sources, not text
             if not chunks:  # nothing relevant: do not let the model guess
                 return respond(audit, "NOT_FOUND", g.NOT_FOUND)
         msg, usage, _ = chat(rag.build_messages(tpl, masked, chunks), temperature=s["temperature"],
