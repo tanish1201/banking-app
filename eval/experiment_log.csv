@@ -1,0 +1,24 @@
+date,experiment,label,config,questions,runs,accuracy,answerable_accuracy,retrieval_hit_rate,format_ok_rate,avg_total_tokens,avg_latency_ms,avg_distinct_answers,results_file,note
+2026-12-04T15:51:17,E2,temp_0.0,"{""temperature"": 0.0}",5,25,1.0,1.0,1.0,1.0,1043,2330,2.2,E2_temp_0.0_20261204-155019.csv,auto run
+2026-12-04T15:52:12,E2,temp_0.3,"{""temperature"": 0.3}",5,25,1.0,1.0,1.0,1.0,1043,2202,3.4,E2_temp_0.3_20261204-155019.csv,auto run
+2026-12-04T15:53:05,E2,temp_0.7,"{""temperature"": 0.7}",5,25,0.96,0.96,1.0,1.0,1040,2102,3.8,E2_temp_0.7_20261204-155019.csv,auto run
+2026-12-04T15:53:57,E2,temp_1.0,"{""temperature"": 1.0}",5,25,1.0,1.0,1.0,1.0,1041,2112,4.2,E2_temp_1.0_20261204-155019.csv,auto run
+2026-12-04T15:55:47,baseline,default,{},18,18,0.889,0.8,0.8,1.0,1036,1205,,baseline_default_20261204-155525.csv,auto run
+2026-12-04T15:56:09,E1,prompt_v1,"{""prompt_version"": ""v1""}",18,18,0.889,0.8,0.8,1.0,627,1162,,E1_prompt_v1_20261204-155548.csv,auto run
+2026-12-04T15:56:28,E1,prompt_v2,"{""prompt_version"": ""v2""}",18,18,0.889,0.8,0.8,1.0,841,1091,,E1_prompt_v2_20261204-155548.csv,auto run
+2026-12-04T15:56:47,E1,prompt_v3,"{""prompt_version"": ""v3""}",18,18,0.889,0.8,0.8,1.0,1030,1014,,E1_prompt_v3_20261204-155548.csv,auto run
+2026-12-04T15:57:10,E3,chunk_300,"{""collection"": ""exp_chunk300""}",18,18,0.944,1.0,1.0,1.0,953,1250,,E3_chunk_300_20261204-155647.csv,auto run
+2026-12-04T15:57:36,E3,chunk_600,"{""collection"": ""exp_chunk600""}",18,18,0.889,0.8,0.8,1.0,1029,1120,,E3_chunk_600_20261204-155647.csv,auto run
+2026-12-04T15:58:01,E3,chunk_1000,"{""collection"": ""exp_chunk1000""}",18,18,0.889,0.8,0.8,1.0,1034,1070,,E3_chunk_1000_20261204-155647.csv,auto run
+2026-12-04T15:58:19,E4,topk_2,"{""top_k"": 2}",18,18,0.889,0.8,0.8,1.0,1029,944,,E4_topk_2_20261204-155802.csv,auto run
+2026-12-04T15:58:36,E4,topk_4,"{""top_k"": 4}",18,18,0.889,0.8,0.8,1.0,1031,949,,E4_topk_4_20261204-155802.csv,auto run
+2026-12-04T15:58:53,E4,topk_8,"{""top_k"": 8}",18,18,0.889,0.8,0.8,1.0,1029,953,,E4_topk_8_20261204-155802.csv,auto run
+2026-12-04T15:59:14,E5,with_rag,"{""use_rag"": true}",18,18,0.889,0.8,0.8,1.0,1029,1159,,E5_with_rag_20261204-155854.csv,auto run
+2026-12-04T15:59:32,E5,model_only,"{""use_rag"": false}",18,18,0.444,0.2,0.0,0.0,113,981,,E5_model_only_20261204-155854.csv,auto run
+2026-12-04T16:00:37,E1,prompt_v1,"{""collection"": ""exp_chunk300"", ""prompt_version"": ""v1""}",18,18,0.889,0.9,1.0,1.0,554,1472,,E1_prompt_v1_20261204-160011.csv,on chunk300 collection
+2026-12-04T16:01:00,E1,prompt_v2,"{""collection"": ""exp_chunk300"", ""prompt_version"": ""v2""}",18,18,0.944,1.0,1.0,1.0,767,1273,,E1_prompt_v2_20261204-160011.csv,on chunk300 collection
+2026-12-04T16:01:23,E1,prompt_v3,"{""collection"": ""exp_chunk300"", ""prompt_version"": ""v3""}",18,18,0.944,1.0,1.0,1.0,957,1256,,E1_prompt_v3_20261204-160011.csv,on chunk300 collection
+2026-12-04T16:01:45,E4,topk_2,"{""collection"": ""exp_chunk300"", ""top_k"": 2}",18,18,0.944,1.0,1.0,1.0,954,1212,,E4_topk_2_20261204-160124.csv,on chunk300 collection
+2026-12-04T16:02:07,E4,topk_4,"{""collection"": ""exp_chunk300"", ""top_k"": 4}",18,18,0.889,0.9,1.0,1.0,952,1209,,E4_topk_4_20261204-160124.csv,on chunk300 collection
+2026-12-04T16:02:33,E4,topk_8,"{""collection"": ""exp_chunk300"", ""top_k"": 8}",18,18,0.944,1.0,1.0,1.0,956,1435,,E4_topk_8_20261204-160124.csv,on chunk300 collection
+2026-12-04T16:05:26,baseline,default,{},18,18,1.0,1.0,1.0,1.0,901,1334,,baseline_default_20261204-160502.csv,"FINAL config: v2, temp 0.0, chunk 300/40, top_k 4, threshold 0.40, abstain<0.3"

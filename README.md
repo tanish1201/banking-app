@@ -72,6 +72,7 @@ blobs replace their old chunks.
 python eval/run_eval.py E1   # also E2, E3, E4, E5, baseline
 ```
 Results are appended to `eval/experiment_log.csv`, with per-question detail in `eval/results/`.
+The final configuration (prompt v2, temperature 0.0, chunk 300/40, top-k 4, threshold 0.40) scored 18/18; see `docs/05-experiments.md`.
 Set `AI_RATE_LIMIT_PER_MINUTE=120` in `.env` while running experiments (`docker compose up -d` to apply), then put it back to 10.
 
 ## 8. Repository layout

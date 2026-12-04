@@ -7,6 +7,7 @@ Usage (after docker compose up and scripts/seed_docs.py):
   python eval/run_eval.py E3      # chunk size 300/600/1000 (re-ingests into separate collections)
   python eval/run_eval.py E4      # top-k 2/4/8
   python eval/run_eval.py E5      # with RAG vs model only
+  python eval/run_eval.py E4 "note" '{"collection": "exp_chunk300"}'   # optional base overrides for every config
 Tip: set AI_RATE_LIMIT_PER_MINUTE=120 in .env while running experiments (the script also waits on 429).
 """
 import csv
@@ -64,6 +65,7 @@ def score(row, status, r):
 def main():
     exp = sys.argv[1] if len(sys.argv) > 1 else "baseline"
     note = sys.argv[2] if len(sys.argv) > 2 else ""
+    base = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
     rows = list(csv.DictReader(open(HERE / "eval_set.csv", encoding="utf-8")))
     token = admin_token()
     repeats = 5 if exp == "E2" else 1
@@ -73,6 +75,7 @@ def main():
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
 
     for label, overrides in EXPERIMENTS[exp]:
+        overrides = {**base, **overrides}
         if exp == "E3":
             size = int(label.split("_")[1])
             s, rep = request("POST", "/ai/ingest", token, body={"chunk_size": size, "chunk_overlap": E3_CHUNKING[size],

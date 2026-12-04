@@ -216,7 +216,9 @@ def ai_chat(body: ChatIn, user: User = Depends(current_user)):
         return respond(audit, "INVALID_OUTPUT", g.NOT_FOUND, format_ok=False)
     if problem:
         log.warning("output check: %s", problem)
-    if not ans.sources:  # grounding rule: no source, no answer
+    # Grounding rule: no source, no answer. Near-threshold retrievals can reach the model for questions the
+    # documents don't cover; the model then abstains with ~0 confidence, which we treat as not found (E3/E4 notes).
+    if not ans.sources or ans.confidence < config.ABSTAIN_CONFIDENCE:
         return respond(audit, "NOT_FOUND", g.NOT_FOUND, confidence=ans.confidence, format_ok=True)
     answer = g.mask_pii(ans.answer)[0]
     sources = [s_.model_dump() for s_ in ans.sources]

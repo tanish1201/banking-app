@@ -17,7 +17,7 @@
 | **PII masking** (card numbers keep last 4 only, Aadhaar, Indian mobile numbers, email) on input *before* the model or logs, and again on output | `guardrails.mask_pii` | `tests/test_guardrails.py`; audit `question_masked` |
 | **Prompt injection detection**: blocked, logged as WARNING, audited as `BLOCKED_INJECTION` | `guardrails.detect_injection` | tests, audit log |
 | **Scope check**: refuses action requests, other customers' data and non-banking topics before any model call | `guardrails.check_input` | tests |
-| **Grounding**: retrieval threshold, so `NOT_FOUND` comes without a model call; JSON schema validation; citations must match retrieved chunks; no source means no answer | `main.ai_chat`, `rag.parse_answer` | `tests/test_rag.py` |
+| **Grounding**: retrieval threshold, so `NOT_FOUND` comes without a model call; JSON schema validation; citations must match retrieved chunks; no source means no answer; model confidence < 0.3 is treated as not found (abstain rule, see docs/05) | `main.ai_chat`, `rag.parse_answer` | `tests/test_rag.py` |
 | **Azure content filter**: filtered prompts (400 `content_filter`) and completions (`finish_reason=content_filter`) get a polite refusal | `llm.with_retry`, `llm.chat` | `tests/test_llm_errors.py` |
 | **No leakage through tools**: the tool can only reach the caller's own accounts; transaction-service re-checks ownership; only minimised fields reach the model | `main.run_tool` | demo step 8 |
 | **Disclaimer** on every AI response | `guardrails.DISCLAIMER` | every response |

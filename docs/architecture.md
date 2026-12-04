@@ -96,7 +96,7 @@ different payload returns 409. A failed transfer rolls back its key, so it can b
    **without calling the chat model**.
 5. Build the prompt from a versioned template.
 6. Call the chat model in JSON mode, then validate with Pydantic.
-7. Keep only sources that were really retrieved. No source means no answer.
+7. Keep only sources that were really retrieved. No source, or confidence below 0.3, means no answer.
 8. Escalate if confidence is low.
 9. Mask PII in the output and add the disclaimer.
 10. Write the audit log.
