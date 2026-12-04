@@ -72,6 +72,8 @@
       <select id="accType"><option>SAVINGS</option><option>CURRENT</option></select></div>
       <div style="flex:0 0 auto;align-self:end"><button id="btnOpen">Open account</button><button id="btnRefresh" class="secondary">Refresh</button></div></div>
     <table><thead><tr><th>Account number</th><th>Type</th><th>Balance (INR)</th><th>Account ID (share for transfers)</th></tr></thead><tbody id="accounts"></tbody></table>
+    <div class="row"><div><label for="viewId">View an account by ID (try another customer's: expect 403)</label><input id="viewId" placeholder="account ID (UUID)"></div>
+      <div style="flex:0 0 auto;align-self:end"><button id="btnView" class="secondary">View account</button></div></div>
   </section>
 
   <!-- Money -->
@@ -275,6 +277,8 @@ $("logout").onclick = logout;
 $("btnProfile").onclick = async () => { const r = await api("POST", "/customers", { full_name: $("fullName").value.trim() }); if (r.status !== 201) alertBox(errMsg(r)); loadProfile(); };
 $("btnOpen").onclick = async () => { const r = await api("POST", "/accounts", { account_type: $("accType").value }); if (r.status !== 201) alertBox(errMsg(r)); loadAccounts(); };
 $("btnRefresh").onclick = loadAccounts; $("btnNotes").onclick = loadNotes;
+$("btnView").onclick = async () => { const r = await api("GET", `/accounts/${encodeURIComponent($("viewId").value.trim())}`);
+  r.status === 200 ? alertBox(`Account ${r.data.account_number} (${r.data.account_type}): balance INR ${r.data.balance}`, true) : alertBox(`HTTP ${r.status} ${errMsg(r)}`); };
 $("btnDeposit").onclick = () => money("deposit"); $("btnWithdraw").onclick = () => money("withdraw");
 $("btnTransfer").onclick = () => transfer(false); $("btnRepeat").onclick = () => transfer(true);
 $("btnStatement").onclick = statement; $("btnAsk").onclick = ask; $("btnExplain").onclick = explain;

@@ -66,6 +66,8 @@ Re-running `seed_docs.py` does not duplicate chunks: unchanged blobs (same ETag)
 blobs replace their old chunks.
 
 ## 6. Demo script (assessment section 8)
+Full runbook (preparation, screen layout, minute-by-minute script with the web UI, fallbacks, viva answers): [`docs/demo-runbook.md`](docs/demo-runbook.md).
+
 | Step | How |
 |---|---|
 | 1. All services healthy | `docker compose up -d` then `docker compose ps` |
