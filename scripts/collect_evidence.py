@@ -61,7 +61,7 @@ md += ["", "Screenshot of the container in the Azure portal: `screenshots/blob-c
        f"collection points = {again['collection_points']} (unchanged).", "",
        "## 4. Vector database statistics (Qdrant)", "", "```json", json.dumps(stats, indent=2), "```", "",
        "Metadata stored with every chunk (vector omitted):", "", "```json", json.dumps(point, indent=2), "```", "",
-       "Screenshot: `screenshots/qdrant-dashboard.png`.", "",
+       "Screenshots: `screenshots/qdrant-collections.png`, `screenshots/qdrant-bank-docs.png`.", "",
        "## 5. Test questions with cited answers", "",
        f"From the final evaluation run (`eval/results/{pathlib.Path(final).name}`).", "",
        "| # | Question | Status | Answer | Citations |", "|---|---|---|---|---|"]

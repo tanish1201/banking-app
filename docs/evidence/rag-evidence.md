@@ -129,7 +129,7 @@ Metadata stored with every chunk (vector omitted):
 }
 ```
 
-Screenshot: `screenshots/qdrant-dashboard.png`.
+Screenshots: `screenshots/qdrant-collections.png`, `screenshots/qdrant-bank-docs.png`.
 
 ## 5. Test questions with cited answers
 
