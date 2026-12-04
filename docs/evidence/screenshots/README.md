@@ -15,4 +15,5 @@
 | `ai-console-kb.png` | Blob documents with index status, Qdrant collections (production + E3), ingestion form | Headless Chrome, admin |
 | `ai-console-monitoring.png` | Usage and cost tiles, outcome breakdown, audit log with row details | Headless Chrome, admin |
 | `newman.png` | Postman collection: 42 requests, 22 assertions, 0 failures | newman CLI output |
-| `blob-container.png` | **TODO (needs Azure portal sign-in):** storage account `bankpolicies` → Containers → `bank-policies` with the 5 documents | Manual |
+| `azure-blob-proof.png` | Azure Blob: storage account `bankpolicies` (StorageV2, RA-GRS), private container `bank-policies` with the 5 policy documents, listed live by document-service | Script run inside the container with the app's own credentials (no keys shown) |
+| `azure-openai-proof.png` | Azure OpenAI: `gpt-4.1-mini` (2025-04-14) chat and `text-embedding-3-small` (1536 dimensions) calls, HTTP 200 from East US, with token usage | Script run inside ai-assistant-service (no keys shown) |

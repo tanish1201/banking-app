@@ -4,6 +4,26 @@ A retail bank built as 8 Python FastAPI microservices, with an AI Assistant that
 **Azure OpenAI** (chat + embeddings) and **Azure Blob Storage** (RAG documents). Everything runs locally
 with Docker Compose.
 
+**Author:** Tanish Kumar Gautam · **Repository:** https://github.com/tanish1201/banking-app
+
+## Submission
+| | |
+|---|---|
+| Presentation (D9) | [Slides (PowerPoint)](docs/presentation/Bank-GenAI-Capstone-Tanish-Kumar-Gautam.pptx) · [Slides (PDF)](docs/presentation/Bank-GenAI-Capstone-Tanish-Kumar-Gautam.pdf), 10 slides |
+| Demo evidence | [Screenshots](docs/evidence/screenshots/) of the live system: web UI, AI console, guardrail suite, Qdrant, RabbitMQ, `docker compose ps`, newman, and Azure Blob / Azure OpenAI proofs. No video; the screenshots and slides cover the demo script in section 6 |
+
+| Deliverable | Where |
+|---|---|
+| D1 Working application | This repository; section 4 starts it with one command |
+| D2 Architecture document | [docs/architecture.md](docs/architecture.md) |
+| D3 API collection | [postman/bank-genai.postman_collection.json](postman/bank-genai.postman_collection.json) |
+| D4 Compose, Dockerfiles, .env.example, README | [docker-compose.yml](docker-compose.yml), `services/*/Dockerfile`, [.env.example](.env.example), this file |
+| D5 Versioned prompt templates | [prompts/](prompts/) |
+| D6 RAG evidence | [docs/evidence/rag-evidence.md](docs/evidence/rag-evidence.md) and [screenshots](docs/evidence/screenshots/) |
+| D7 Experiment log and evaluation set | [docs/05-experiments.md](docs/05-experiments.md), [eval/experiment_log.csv](eval/experiment_log.csv), [eval/eval_set.csv](eval/eval_set.csv) |
+| D8 Governance and guardrail results | [docs/06-governance.md](docs/06-governance.md), [docs/evidence/guardrail-test-results.md](docs/evidence/guardrail-test-results.md) |
+| D9 Final presentation | [docs/presentation/](docs/presentation/) |
+
 | Doc | What it covers |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | Services, data ownership, event flow, AI flow, design decisions |
