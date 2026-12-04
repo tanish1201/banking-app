@@ -5,6 +5,7 @@ import time
 
 import httpx
 from fastapi import Request, Response
+from fastapi.responses import HTMLResponse
 
 from common import correlation_id, create_app, fail, log
 
@@ -42,6 +43,27 @@ def rate_limited(key: str) -> bool:
         start, count = minute, 0
     _windows[key] = (start, count + 1)
     return count + 1 > RATE_LIMIT
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def index():
+    """Landing page so the base URL shows something useful in a browser."""
+    rows = "".join(f"<tr><td><code>{m}</code></td><td><code>{p}</code></td><td>{w}</td></tr>" for m, p, w in [
+        ("POST", "/auth/register, /auth/login", "public"), ("POST/GET", "/customers, /customers/me", "customer"),
+        ("POST/GET", "/accounts, /accounts/{id}", "owner"),
+        ("POST", "/transactions/deposit | withdraw | transfer", "owner"),
+        ("GET", "/accounts/{id}/statement?from=&to=", "owner"), ("GET", "/notifications", "customer"),
+        ("POST", "/ai/chat, /ai/explain-transactions", "customer"),
+        ("POST/GET/DELETE", "/documents", "admin"), ("POST/GET", "/ai/ingest, /ai/audit, /ai/usage", "admin")])
+    return f"""<!doctype html><html><head><title>Bank GenAI API</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;line-height:1.5">
+<h1>Bank GenAI API gateway</h1>
+<p>This is a REST API (no web UI). Every route except register/login needs <code>Authorization: Bearer &lt;token&gt;</code>
+from <code>POST /auth/login</code>. Use the Postman collection in <code>postman/</code>.</p>
+<p>Status: <a href="/health">/health</a> &middot; Vector DB: <a href="http://localhost:6333/dashboard">Qdrant dashboard</a>
+&middot; Broker: <a href="http://localhost:15672">RabbitMQ</a></p>
+<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Method</th><th>Path</th><th>Who</th></tr>{rows}</table>
+</body></html>"""
 
 
 @app.api_route("/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
